@@ -10,10 +10,12 @@ android {
         applicationId = "com.noctis.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 10
-        versionName = "0.10"
+        versionCode = 11
+        versionName = "0.11"
+        val apiUrl = providers.gradleProperty("NOCTIS_API_URL").orElse("").get()
+        buildConfigField("String", "NOCTIS_API_URL", "\"$apiUrl\"")
     }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 }
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
