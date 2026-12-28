@@ -10,10 +10,17 @@ android {
         applicationId = "com.noctis.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 11
-        versionName = "0.11"
+        versionCode = 12
+        versionName = "0.12"
         val apiUrl = providers.gradleProperty("NOCTIS_API_URL").orElse("").get()
         buildConfigField("String", "NOCTIS_API_URL", "\"$apiUrl\"")
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
     }
     buildFeatures { compose = true; buildConfig = true }
 }
