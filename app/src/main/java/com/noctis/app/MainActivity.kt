@@ -40,6 +40,7 @@ private fun NoctisApp() {
     var loading by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf("Modo local disponible") }
     val tones = listOf("Natural", "Coqueto", "Seco", "Gracioso", "Romántico", "Sarcástico")
+    val activity = androidx.compose.ui.platform.LocalContext.current as? ComponentActivity
     MaterialTheme(colorScheme = darkColorScheme(background = Night, surface = Panel, primary = Violet)) {
         Column(Modifier.fillMaxSize().background(Night).verticalScroll(rememberScrollState()).padding(22.dp)) {
             Text("NOCTIS", color = Color(0xFFECE6F2), fontSize = 34.sp, fontWeight = FontWeight.Black)
@@ -75,7 +76,6 @@ private fun NoctisApp() {
                     } else if (useAi && BuildConfig.NOCTIS_API_URL.isNotBlank()) {
                         loading = true
                         status = "Conectando con Noctis IA…"
-                        val activity = androidx.compose.ui.platform.LocalContext.current as? ComponentActivity
                         Thread {
                             val result = requestAi(message, context, tone)
                             activity?.runOnUiThread {
