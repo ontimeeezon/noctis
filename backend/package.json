@@ -1,0 +1,8 @@
+{
+  "name": "noctis-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend seguro para Noctis; la clave del proveedor vive solo en el servidor.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
