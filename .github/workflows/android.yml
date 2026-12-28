@@ -21,7 +21,9 @@ jobs:
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
+        env:
+          NOCTIS_API_URL: ${{ vars.NOCTIS_API_URL }}
+        run: gradle --no-daemon -PNOCTIS_API_URL="$NOCTIS_API_URL" assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
